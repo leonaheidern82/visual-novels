@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apartamento 404 — Visual Novel</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/placeholders.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Barra Superior (HUD) -->
+    <header class="hud-bar">
+      <div class="hud-group hud-title-block">
+        <span class="game-title">APARTAMENTO 404</span>
+        <span id="hud-day-period" class="badge badge-time">Dia 1 / 30 • Manhã</span>
+        <span id="hud-location" class="badge badge-location">Seu Apartamento (Home Office)</span>
+      </div>
+
+      <div class="hud-group hud-stats">
+        <div class="stat-item" title="Saldo disponível">
+          <span class="stat-label">Saldo</span>
+          <span id="hud-money" class="stat-value">R$ 450,00</span>
+        </div>
+        <div class="stat-item stat-energy" title="Energia do protagonista">
+          <span class="stat-label">Energia</span>
+          <div class="bar-track">
+            <div id="hud-energy-bar" class="bar-fill" style="width: 100%;"></div>
+          </div>
+          <span id="hud-energy-text" class="stat-value-sm">100/100</span>
+        </div>
+        <div class="stat-item" title="Dias de comida na despensa">
+          <span class="stat-label">Despensa</span>
+          <span id="hud-food" class="stat-value">3 dias</span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-controls">
+        <button id="btn-inventory" class="btn btn-ghost" type="button">Inventário (0)</button>
+        <button id="btn-journal" class="btn btn-ghost" type="button">Diário (0)</button>
+        <button id="btn-saves" class="btn btn-ghost" type="button">Salvar / Carregar</button>
+        <button id="btn-reset" class="btn btn-ghost" type="button">Reiniciar</button>
+      </div>
+    </header>
+
+    <!-- Área Principal -->
+    <main class="main-grid">
+      <!-- Palco Visual + Caixa de Narrativa -->
+      <section class="stage-column">
+        <div id="scene-stage" class="scene-stage bg-apt-protagonista period-morning">
+          <div class="ambient-overlay"></div>
+          <div class="scene-header-tag">
+            <span id="stage-location-label">APARTAMENTO 402 — HOME OFFICE</span>
+            <span id="stage-atmosphere-note" class="atmosphere-note">Luz fria da manhã atravessando a persiana.</span>
+          </div>
+
+          <!-- Placeholder Silhueta de Olga -->
+          <div id="olga-silhouette" class="character-placeholder hidden" data-expression="guarded">
+            <div class="silhouette-aura"></div>
+            <img id="olga-sprite-img" class="character-sprite-img hidden" alt="Olga">
+            <div class="silhouette-head"></div>
+            <div class="silhouette-hair"></div>
+            <div class="silhouette-body"></div>
+            <div id="olga-expression-tag" class="expression-tag">[Postura cautelosa]</div>
+          </div>
+        </div>
+
+        <!-- Caixa de Texto / Diálogo -->
+        <div id="dialogue-box" class="dialogue-box">
+          <div class="dialogue-meta">
+            <span id="speaker-name" class="speaker-name">Narrador</span>
+            <span id="turn-feedback" class="turn-feedback"></span>
+          </div>
+          <p id="dialogue-text" class="dialogue-text"></p>
+          <div id="action-choices" class="action-choices"></div>
+        </div>
+      </section>
+
+      <!-- Painel Lateral: Mapa e Rotina -->
+      <aside id="sidebar-panel" class="sidebar">
+        <div class="panel-card">
+          <h2 class="panel-title">Ações neste Local</h2>
+          <p id="scene-lock-hint" class="panel-hint hidden">Conclua o diálogo atual para realizar novas ações.</p>
+          <div id="location-actions" class="action-list"></div>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="panel-title">Deslocamento</h2>
+          <p class="panel-hint">Mover-se entre locais desbloqueados não consome turno.</p>
+          <div id="location-nav" class="location-nav"></div>
+        </div>
+
+        <div class="panel-card panel-status">
+          <h2 class="panel-title">Percepção sobre Olga</h2>
+          <ul class="perception-list">
+            <li><span>Zona de conforto:</span> <strong id="olga-zone-label">Corredor / Porta</strong></li>
+            <li><span>Estado aparente:</span> <strong id="olga-mood-label">Reservada</strong></li>
+            <li><span>Estabilidade:</span> <strong id="olga-stability-label">Sensível</strong></li>
+            <li><span>Dias sem contato:</span> <strong id="olga-ignored-label">0</strong></li>
+          </ul>
+          <div id="olga-promise-banner" class="promise-banner hidden">
+            Compromisso: você prometeu passar hoje à noite.
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Modal: Diário de Observações -->
+    <div id="modal-journal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="journal-title">
+      <div class="modal-card modal-wide">
+        <div class="modal-header">
+          <h2 id="journal-title">Diário de Observações — Olga (Apt. 404)</h2>
+          <button class="btn btn-ghost btn-close-modal" data-close="modal-journal" type="button">Fechar</button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-intro">Anotações reunidas a partir de conversas, silêncios, presentes e detalhes observados na rotina.</p>
+          <div class="journal-section">
+            <h3>O que parece agradá-la</h3>
+            <ul id="journal-likes" class="journal-list"></ul>
+          </div>
+          <div class="journal-section">
+            <h3>O que a incomoda ou desagrada</h3>
+            <ul id="journal-dislikes" class="journal-list"></ul>
+          </div>
+          <div class="journal-section">
+            <h3>Gatilhos, limites e contexto</h3>
+            <ul id="journal-triggers" class="journal-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Loja (Supermercado / Farmácia / Cafeteria) -->
+    <div id="modal-shop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+      <div class="modal-card modal-wide">
+        <div class="modal-header">
+          <div>
+            <h2 id="shop-title">Estabelecimento</h2>
+            <p id="shop-subtitle" class="modal-subtitle">Escolha os itens para comprar. Comprar itens de presente vai para o seu Inventário.</p>
+          </div>
+          <button class="btn btn-ghost btn-close-modal" data-close="modal-shop" type="button">Concluir</button>
+        </div>
+        <div class="shop-balance-bar">
+          <span>Saldo atual: <strong id="shop-balance">R$ 450,00</strong></span>
+          <span id="shop-status-msg" class="shop-status-msg"></span>
+        </div>
+        <div id="shop-items-list" class="item-grid"></div>
+      </div>
+    </div>
+
+    <!-- Modal: Inventário -->
+    <div id="modal-inventory" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="inventory-title">
+      <div class="modal-card modal-wide">
+        <div class="modal-header">
+          <h2 id="inventory-title">Seu Inventário</h2>
+          <button class="btn btn-ghost btn-close-modal" data-close="modal-inventory" type="button">Fechar</button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-intro">Itens comprados para consumo próprio ou para oferecer a Olga no momento adequado.</p>
+          <div id="inventory-list" class="item-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Entregar Presente -->
+    <div id="modal-gift" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gift-title">
+      <div class="modal-card modal-wide">
+        <div class="modal-header">
+          <div>
+            <h2 id="gift-title">Oferecer um Presente a Olga</h2>
+            <p id="gift-context-hint" class="modal-subtitle">Considere o estado emocional atual dela e o que você já anotou no Diário.</p>
+          </div>
+          <button class="btn btn-ghost btn-close-modal" data-close="modal-gift" type="button">Cancelar</button>
+        </div>
+        <div id="gift-items-list" class="item-grid"></div>
+      </div>
+    </div>
+    <!-- Modal: Salvar / Carregar (6 Slots + Auto-Save + Backup Offline) -->
+    <div id="modal-saves" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="saves-title">
+      <div class="modal-card modal-wide">
+        <div class="modal-header">
+          <div>
+            <h2 id="saves-title">Salvar e Carregar Progresso</h2>
+            <p class="modal-subtitle">Os dados ficam salvos localmente no navegador. Use o backup em texto para transferir entre computadores.</p>
+          </div>
+          <button class="btn btn-ghost btn-close-modal" data-close="modal-saves" type="button">Fechar</button>
+        </div>
+        <div id="saves-status-msg" class="shop-status-msg"></div>
+        <div id="saves-slots-list" class="item-grid"></div>
+        <div class="backup-section">
+          <h3>Backup Offline (Exportar / Importar)</h3>
+          <textarea id="backup-code-input" class="backup-textarea" rows="3" placeholder="Clique em 'Gerar Código' para exportar o estado atual, ou cole um código salvo aqui para importar."></textarea>
+          <div class="backup-actions">
+            <button id="btn-export-save" class="btn btn-ghost" type="button">Gerar Código de Backup</button>
+            <button id="btn-import-save" class="btn btn-primary" type="button">Importar Código</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts carregados em ordem para compatibilidade 100% offline (file://) -->
+  <script src="js/core/state.js"></script>
+  <script src="js/core/saveSystem.js"></script>
+  <script src="js/data/knowledge.js"></script>
+  <script src="js/data/items.js"></script>
+  <script src="js/data/locations.js"></script>
+  <script src="js/systems/olgaPsychology.js"></script>
+  <script src="js/data/scenes_intro.js"></script>
+  <script src="js/data/scenes_daily.js"></script>
+  <script src="js/data/scenes_crises.js"></script>
+  <script src="js/data/scenes_endings.js"></script>
+  <script src="js/core/engine.js"></script>
+  <script src="js/systems/shopAndGifts.js"></script>
+  <script src="js/systems/timeAndAction.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karnstein — Trinta Noites com Carmilla</title>
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body>
+
+<div id="aplicacao">
+  <header id="barra">
+    <span id="titulo-jogo">Karnstein — Trinta Noites com Carmilla</span>
+    <span id="hud">
+      <span id="hud-tempo">Noite 1/30 · Crepúsculo</span>
+      <span id="hud-unidades" title="Fôlego na faixa"></span>
+      <span id="hud-recursos"></span>
+      <span id="hud-confianca">Carmilla · Hóspede (0)</span>
+    </span>
+    <span id="botoes-painel">
+      <button id="btn-mapa" class="botao pequeno">Mapa</button>
+      <button id="btn-mochila" class="botao pequeno">Mochila</button>
+      <button id="btn-diario" class="botao pequeno">Diário</button>
+      <button id="abrir-menu" class="botao pequeno">Menu</button>
+    </span>
+  </header>
+
+  <main id="palco">
+    <div id="local-nome"></div>
+    <div id="traje-badge"></div>
+    <div id="cenario"></div>
+    <img id="personagem" alt="" />
+
+    <div id="texto-caixa" class="caixa">
+      <div id="texto-nome"></div>
+      <div id="texto-corpo"></div>
+      <button id="avancar">Continuar</button>
+    </div>
+
+    <div id="opcoes"></div>
+  </main>
+
+  <footer id="rodape">
+    <span>Clique ou Enter avança · 1–9 escolhe · Esc abre o menu</span>
+  </footer>
+</div>
+
+<div id="tela-titulo" class="sobreposicao ativa">
+  <div class="painel">
+    <h1 id="titulo-tela">Karnstein — Trinta Noites com Carmilla</h1>
+    <p id="subtitulo-tela" class="subtitulo">Trinta noites. Um castelo na névoa. Uma única rota.</p>
+    <button id="btn-continuar" class="botao" style="display:none">Continuar</button>
+    <button id="btn-novo" class="botao">Novo jogo</button>
+    <p class="aviso">Uso pessoal, sem fins comerciais · Estética PC-98 · Execução local via file://</p>
+  </div>
+</div>
+
+<div id="menu" class="sobreposicao">
+  <div class="painel">
+    <h2>Menu</h2>
+    <p id="menu-auto" class="subtitulo"></p>
+    <div id="menu-saves"></div>
+    <button id="fechar-menu" class="botao">Voltar ao jogo</button>
+  </div>
+</div>
+
+<div id="mapa" class="sobreposicao">
+  <div class="painel">
+    <h2>Mapa de Karnstein e Vilarejo</h2>
+    <div id="mapa-lista"></div>
+    <button id="fechar-mapa" class="botao">Voltar ao jogo</button>
+  </div>
+</div>
+
+<div id="mochila" class="sobreposicao">
+  <div class="painel">
+    <h2>Mochila</h2>
+    <div id="mochila-lista"></div>
+    <button id="fechar-mochila" class="botao">Voltar ao jogo</button>
+  </div>
+</div>
+
+<div id="diario" class="sobreposicao">
+  <div class="painel">
+    <h2>Diário Noturno</h2>
+    <div id="diario-lista"></div>
+    <button id="fechar-diario" class="botao">Voltar ao jogo</button>
+  </div>
+</div>
+
+<script src="js/dados.js"></script>
+<script src="js/itens.js"></script>
+<script src="js/ambientes.js"></script>
+<script src="js/eventos.js"></script>
+<script src="js/eventos2.js"></script>
+<script src="js/viradas.js"></script>
+<script src="js/rotas.js"></script>
+<script src="js/campanha.js"></script>
+<script src="js/noites2.js"></script>
+<script src="js/regras.js"></script>
+<script src="js/motor.js"></script>
+</body>
+</html>

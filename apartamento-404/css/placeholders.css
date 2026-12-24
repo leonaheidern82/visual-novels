@@ -1,0 +1,189 @@
+/* Atmosferas de cenário em CSS puro (sem dependência de imagens externas) */
+.ambient-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.04), transparent 65%);
+}
+
+.bg-apt-protagonista {
+  background: linear-gradient(160deg, #1b1d26 0%, #14151c 55%, #0f1014 100%);
+}
+
+.bg-corredor {
+  background: linear-gradient(180deg, #212228 0%, #17171c 60%, #111015 100%);
+}
+
+.bg-apt-olga {
+  background: radial-gradient(circle at 70% 30%, rgba(122, 46, 59, 0.22), transparent 55%),
+              linear-gradient(160deg, #18131a 0%, #110e14 100%);
+}
+
+.bg-lavanderia {
+  background: radial-gradient(circle at 30% 20%, rgba(90, 128, 148, 0.18), transparent 50%),
+              linear-gradient(180deg, #182026 0%, #12161b 100%);
+}
+
+.bg-telhado {
+  background: radial-gradient(circle at 60% 15%, rgba(92, 84, 112, 0.28), transparent 55%),
+              linear-gradient(180deg, #171829 0%, #0e0f17 100%);
+}
+
+.bg-supermercado {
+  background: linear-gradient(165deg, #202426 0%, #17191c 100%);
+}
+
+.bg-farmacia {
+  background: radial-gradient(circle at 50% 15%, rgba(75, 110, 106, 0.16), transparent 55%),
+              linear-gradient(180deg, #1a2122 0%, #131719 100%);
+}
+
+.bg-cafeteria {
+  background: radial-gradient(circle at 35% 30%, rgba(179, 138, 88, 0.18), transparent 55%),
+              linear-gradient(160deg, #221c18 0%, #151210 100%);
+}
+
+.bg-terapeuta {
+  background: radial-gradient(circle at 50% 25%, rgba(112, 128, 120, 0.16), transparent 55%),
+              linear-gradient(180deg, #1c201f 0%, #131616 100%);
+}
+
+.period-morning .ambient-overlay {
+  box-shadow: inset 0 0 90px rgba(210, 215, 230, 0.06);
+}
+
+.period-afternoon .ambient-overlay {
+  box-shadow: inset 0 0 90px rgba(179, 138, 88, 0.08);
+}
+
+.period-night .ambient-overlay {
+  box-shadow: inset 0 0 110px rgba(10, 10, 20, 0.55);
+}
+
+.character-placeholder {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  margin-top: auto;
+  width: 170px;
+  height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.silhouette-aura {
+  position: absolute;
+  bottom: 30px;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(122, 46, 59, 0.22) 0%, transparent 70%);
+  filter: blur(8px);
+}
+
+.character-placeholder[data-expression="vulnerable"] .silhouette-aura {
+  background: radial-gradient(circle, rgba(92, 84, 112, 0.32) 0%, transparent 70%);
+}
+
+.character-placeholder[data-expression="slight_smile"] .silhouette-aura {
+  background: radial-gradient(circle, rgba(179, 138, 88, 0.26) 0%, transparent 70%);
+}
+
+.character-placeholder[data-expression="overwhelmed"] .silhouette-aura {
+  background: radial-gradient(circle, rgba(168, 64, 72, 0.36) 0%, transparent 70%);
+}
+
+.silhouette-head {
+  position: relative;
+  z-index: 3;
+  width: 54px;
+  height: 62px;
+  border-radius: 48% 48% 44% 44%;
+  background-color: #16151c;
+  border: 1px solid rgba(228, 226, 221, 0.18);
+  margin-bottom: -10px;
+}
+
+.silhouette-hair {
+  position: absolute;
+  top: 46px;
+  z-index: 2;
+  width: 78px;
+  height: 92px;
+  border-radius: 44% 44% 18% 18%;
+  background-color: #0d0c11;
+  border: 1px solid rgba(92, 84, 112, 0.35);
+}
+
+.silhouette-body {
+  position: relative;
+  z-index: 2;
+  width: 108px;
+  height: 102px;
+  border-radius: 42px 42px 6px 6px;
+  background: linear-gradient(180deg, #19161f 0%, #100f15 100%);
+  border: 1px solid rgba(228, 226, 221, 0.14);
+}
+
+.expression-tag {
+  position: relative;
+  z-index: 4;
+  margin-top: 0.5rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  background-color: rgba(18, 18, 21, 0.85);
+  border: 1px solid var(--border-subtle);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* Novos ambientes do Apartamento 404 */
+.bg-apt-olga-cozinha {
+  background: radial-gradient(circle at 40% 35%, rgba(179, 138, 88, 0.2), transparent 55%),
+              linear-gradient(165deg, #1b171b 0%, #110f14 100%);
+}
+
+.bg-apt-olga-banheiro {
+  background: radial-gradient(circle at 55% 25%, rgba(120, 140, 145, 0.2), transparent 55%),
+              linear-gradient(180deg, #171d21 0%, #101318 100%);
+}
+
+.bg-apt-olga-quarto {
+  background: radial-gradient(circle at 65% 30%, rgba(122, 46, 59, 0.3), transparent 55%),
+              linear-gradient(160deg, #19121a 0%, #0e0b12 100%);
+}
+
+/* Suporte automático a imagens locais (assets/bg e assets/olga) */
+.scene-stage.has-bg-image {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.scene-stage.has-bg-image .ambient-overlay {
+  background: linear-gradient(180deg, rgba(12, 12, 16, 0.52) 0%, rgba(12, 12, 16, 0.2) 45%, rgba(12, 12, 16, 0.65) 100%);
+}
+
+.character-sprite-img {
+  position: relative;
+  z-index: 3;
+  max-height: 290px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+}
+
+.character-placeholder.has-sprite .silhouette-head,
+.character-placeholder.has-sprite .silhouette-hair,
+.character-placeholder.has-sprite .silhouette-body {
+  display: none;
+}
+
+.character-placeholder.has-sprite {
+  width: auto;
+  height: auto;
+}
